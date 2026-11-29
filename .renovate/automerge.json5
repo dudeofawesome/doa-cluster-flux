@@ -130,12 +130,14 @@
         'apps/home/music-assistant/deployment.yaml',
         'apps/home/teslamate/deployment.yaml',
         'apps/home/zigbee2mqtt/**',
+        'infrastructure/operators/kubeai/**',
       ],
-      automerge: false, // remove this line when windowing is configured
       platformAutomerge: false,
       prBodyNotes: [
         'Merge during the planned maintenance window for this workload.',
       ],
+      timezone: 'America/Los_Angeles',
+      automergeSchedule: ['* 3-5 * * *'],
     },
   ],
 }
