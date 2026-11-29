@@ -19,18 +19,20 @@
       minimumGroupSize: 2,
     },
     {
+      groupName: 'Zigbee2MQTT {{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
       description: 'Group Zigbee2MQTT image and schema updates',
       matchDepNames: ['docker.io/koenkk/zigbee2mqtt', 'Koenkk/zigbee2mqtt'],
-      groupName: 'Zigbee2MQTT',
+      matchUpdateTypes: ['major', 'minor', 'patch'],
+      minimumGroupSize: 2,
     },
     {
+      groupName: 'OLM',
       description: 'Group OLM controller image updates',
       matchDatasources: ['docker'],
       matchDepNames: [
         'quay.io/operator-framework/catalogd',
         'quay.io/operator-framework/operator-controller',
       ],
-      groupName: 'OLM',
     },
   ],
 }
