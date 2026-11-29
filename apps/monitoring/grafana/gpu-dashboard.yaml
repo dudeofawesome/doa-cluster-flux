@@ -894,58 +894,6 @@ spec:
           ]
         },
         {
-          "id": 13,
-          "title": "Current clock event bitmask",
-          "type": "stat",
-          "description": "Raw current clock-event bitmask. Nonzero does not necessarily mean throttling: idle also sets a bit. Use the clock-limit activation chart for decoded reasons.",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "prometheus"
-          },
-          "gridPos": {
-            "h": 8,
-            "w": 12,
-            "x": 0,
-            "y": 48
-          },
-          "fieldConfig": {
-            "defaults": {
-              "unit": "none",
-              "min": 0,
-              "color": {
-                "mode": "palette-classic"
-              }
-            },
-            "overrides": []
-          },
-          "options": {
-            "reduceOptions": {
-              "calcs": [
-                "lastNotNull"
-              ],
-              "fields": "",
-              "values": true
-            },
-            "orientation": "auto",
-            "textMode": "auto",
-            "colorMode": "value",
-            "graphMode": "none"
-          },
-          "targets": [
-            {
-              "refId": "A",
-              "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-              },
-              "expr": "max by (node, UUID, modelName) (DCGM_FI_DEV_CLOCKS_EVENT_REASONS{node=~\"${node:regex}\",UUID=~\"${gpu:regex}\"})",
-              "legendFormat": "{{node}} · {{modelName}} · {{UUID}}",
-              "range": false,
-              "instant": true
-            }
-          ]
-        },
-        {
           "id": 14,
           "title": "GPU workload assignments",
           "type": "table",
@@ -956,8 +904,8 @@ spec:
           },
           "gridPos": {
             "h": 8,
-            "w": 12,
-            "x": 12,
+            "w": 24,
+            "x": 0,
             "y": 48
           },
           "targets": [
