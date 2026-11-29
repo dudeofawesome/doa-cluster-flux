@@ -26,7 +26,7 @@ spec:
       terminationGracePeriodSeconds: 60
       containers:
         - name: sharetab
-          image: ghcr.io/dudeofawesome/sharetab:4e776d64abd3283f1b3142a7da9bef4b2db8ad84-app1@sha256:f7e6a2679b3be9a9afc9b83716f546910ee6b5d3ba443ca2ff035d294d512655
+          image: ghcr.io/dudeofawesome/sharetab:b802d7150c8fe204f54f4dc9776bfae1a76f98d5-app1-build105@sha256:c163a7a7cd243b6ef1da761d1ec197a5df10eb25702f84981f3d58de7d0a1053
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
