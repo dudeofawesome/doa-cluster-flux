@@ -9,7 +9,7 @@
       additionalBranchPrefix: '{{parentDir}}-',
     },
     {
-      groupName: 'Node Feature Discovery {{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
+      groupName: 'Node Feature Discovery',
       description: 'Group NFD chart and image updates',
       matchDepNames: [
         'node-feature-discovery',
@@ -19,7 +19,7 @@
       minimumGroupSize: 2,
     },
     {
-      groupName: 'Uptime Kuma operator {{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
+      groupName: 'Uptime Kuma operator',
       description: 'Wait for the matching Uptime Kuma operator chart and image release',
       matchDepNames: [
         'uptime-kuma-operator',
@@ -29,7 +29,7 @@
       minimumGroupSize: 2,
     },
     {
-      groupName: 'Zigbee2MQTT {{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
+      groupName: 'Zigbee2MQTT',
       description: 'Group Zigbee2MQTT image and schema updates',
       matchDepNames: ['docker.io/koenkk/zigbee2mqtt', 'Koenkk/zigbee2mqtt'],
       matchUpdateTypes: ['major', 'minor', 'patch'],
