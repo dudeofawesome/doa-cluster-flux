@@ -80,6 +80,7 @@
         'ghcr.io/esphome/esphome',
         'ghcr.io/fire-devils/filaman-system',
         'ghcr.io/mealie-recipes/mealie',
+        'ghcr.io/music-assistant/server',
         'ghcr.io/renovatebot/renovate',
         'ghcr.io/roxxas96/uptime-kuma-operator',
       ],
