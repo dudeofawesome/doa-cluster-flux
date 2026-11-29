@@ -19,6 +19,16 @@
       minimumGroupSize: 2,
     },
     {
+      groupName: 'Uptime Kuma operator {{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
+      description: 'Wait for the matching Uptime Kuma operator chart and image release',
+      matchDepNames: [
+        'uptime-kuma-operator',
+        'ghcr.io/roxxas96/uptime-kuma-operator',
+      ],
+      matchUpdateTypes: ['major', 'minor', 'patch'],
+      minimumGroupSize: 2,
+    },
+    {
       groupName: 'Zigbee2MQTT {{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
       description: 'Group Zigbee2MQTT image and schema updates',
       matchDepNames: ['docker.io/koenkk/zigbee2mqtt', 'Koenkk/zigbee2mqtt'],
