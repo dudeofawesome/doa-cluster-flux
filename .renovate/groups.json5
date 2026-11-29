@@ -9,12 +9,14 @@
       additionalBranchPrefix: '{{parentDir}}-',
     },
     {
+      groupName: 'Node Feature Discovery {{{newMajor}}}.{{{newMinor}}}.{{{newPatch}}}',
       description: 'Group NFD chart and image updates',
       matchDepNames: [
         'node-feature-discovery',
         'registry.k8s.io/nfd/node-feature-discovery',
       ],
-      groupName: 'Node Feature Discovery',
+      matchUpdateTypes: ['major', 'minor', 'patch'],
+      minimumGroupSize: 2,
     },
     {
       description: 'Group Zigbee2MQTT image and schema updates',
