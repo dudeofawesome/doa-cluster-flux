@@ -3,6 +3,13 @@
 
   packageRules: [
     {
+      description: 'Order ShareTab image releases by workflow build number',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['ghcr.io/dudeofawesome/sharetab'],
+      // The original commit-appN tag sorts as build zero.
+      versioning: 'regex:^[a-f0-9]{40}-app[0-9]+(?:-build(?<patch>[0-9]+))?$',
+    },
+    {
       description: 'Replace the retired Python Matter Server with Matter.js Server',
       matchDatasources: ['docker'],
       matchPackageNames: ['ghcr.io/matter-js/python-matter-server'],
