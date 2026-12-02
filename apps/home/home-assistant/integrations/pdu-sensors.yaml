@@ -3,7 +3,7 @@ sensor:
   # SNMPv3 authPriv: the same credential is used for authentication and privacy.
   - <<: &sequoia_pdu_snmp
       platform: snmp
-      host: 10.0.1.41 # sequoia-pdu
+      host: sequoia-pdu.localdomain
       version: '3'
       username: !env_var PDU_SNMP_USERNAME
       auth_protocol: hmac-md5
