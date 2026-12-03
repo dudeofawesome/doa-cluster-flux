@@ -8,4 +8,4 @@ spec:
     type: Image
     image:
       # renovate: datasource=docker depName=quay.io/operatorhubio/catalog
-      ref: quay.io/operatorhubio/catalog@sha256:6f8f85494949bd80e90094e056197032460a2b8190b3d880afe50a19f361a753
+      ref: quay.io/operatorhubio/catalog@sha256:14d77d196f44e1d2020fc34d05f5c92a0303eeeb69661349910a1cf09e919180
