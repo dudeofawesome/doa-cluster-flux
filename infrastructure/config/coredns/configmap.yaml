@@ -7,7 +7,9 @@ data:
     localdomain:53 {
       errors
       cache 30
-      forward . 10.0.0.1
+      forward . 10.0.0.1 10.230.0.1 {
+        policy sequential
+      }
     }
   mdns.override: |
     # Imported into the K3s root server before its ordinary upstream forwarder.
