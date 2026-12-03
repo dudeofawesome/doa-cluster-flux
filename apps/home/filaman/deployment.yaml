@@ -26,7 +26,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: filaman
-          image: ghcr.io/fire-devils/filaman-system:v3.4.0@sha256:a793b23400e03053454e3f6bd48bdbd5d9f799a5826caf77aff9463dec8638bd
+          image: ghcr.io/fire-devils/filaman-system:v3.5.0@sha256:b83ed8247d012859f676c3669efbc1ef8302d74d6fd088122b16893ffcbb9fac
           imagePullPolicy: IfNotPresent
           workingDir: /app
           command: [python, /etc/filaman/startup.py]
