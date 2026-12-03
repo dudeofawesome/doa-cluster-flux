@@ -6,6 +6,7 @@ kind: Kustomization
 # Uptime Kuma's operator also has a separate Flux Kustomization: it needs the
 # existing app and credentials.
 resources:
+  - default-memory-request.yaml
   - namespace.yaml
   - cloudnative-pg.yaml
   - grafana.yaml

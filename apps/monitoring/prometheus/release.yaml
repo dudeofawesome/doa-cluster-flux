@@ -25,7 +25,27 @@ spec:
         namespace: flux-system
       interval: 12h
   values:
+    kube-state-metrics:
+      resources:
+        requests:
+          memory: 64Mi
+    prometheusOperator:
+      admissionWebhooks:
+        patch:
+          resources:
+            requests:
+              memory: 32Mi
+      resources:
+        requests:
+          memory: 96Mi
+      prometheusConfigReloader:
+        resources:
+          requests:
+            memory: 32Mi
     prometheus-node-exporter:
+      resources:
+        requests:
+          memory: 32Mi
       # Set orleans.io/maintenance=true on nodes excluded during maintenance.
       affinity:
         nodeAffinity:

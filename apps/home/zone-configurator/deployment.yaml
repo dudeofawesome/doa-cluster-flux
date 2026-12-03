@@ -37,7 +37,9 @@ spec:
               containerPort: 38080
               hostPort: 38080
               protocol: TCP
-          resources: {}
+          resources:
+            requests:
+              memory: 48Mi
           livenessProbe:
             httpGet:
               path: /api/health

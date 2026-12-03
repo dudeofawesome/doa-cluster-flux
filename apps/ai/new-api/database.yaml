@@ -5,6 +5,9 @@ metadata:
   annotations:
     kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
+  resources:
+    requests:
+      memory: 128Mi
   instances: 1
   bootstrap:
     initdb:

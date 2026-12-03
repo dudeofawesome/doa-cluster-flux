@@ -64,12 +64,8 @@ spec:
               containerPort: 8080
 
           resources:
-            # limits:
-            #   cpu: 250m
-            #   memory: 1Gi
-            # requests:
-            #   cpu: 250m
-            #   memory: 1Gi
+            requests:
+              memory: 256Mi
 
           startupProbe:
             httpGet:
@@ -90,6 +86,9 @@ spec:
         # z2m requires a writable configuration.yaml
         - name: copy-configuration
           image: busybox:stable@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+          resources:
+            requests:
+              memory: 16Mi
           command: ['/bin/sh']
           args:
             - -c

@@ -4,6 +4,9 @@ kind: Cluster
 metadata:
   name: postgres
 spec:
+  resources:
+    requests:
+      memory: 512Mi
   bootstrap:
     initdb:
       database: recorder

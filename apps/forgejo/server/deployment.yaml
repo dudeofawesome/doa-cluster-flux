@@ -29,6 +29,9 @@ spec:
       initContainers:
         - name: volume-permissions
           image: busybox:stable@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+          resources:
+            requests:
+              memory: 16Mi
           command:
             - sh
             - -ec
@@ -42,6 +45,9 @@ spec:
               mountPath: /var/lib/gitea
         - name: prepare-configuration
           image: busybox:stable@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+          resources:
+            requests:
+              memory: 16Mi
           command:
             - sh
             - -ec
@@ -59,6 +65,9 @@ spec:
               mountPath: /run/generated
         - name: bootstrap
           image: codeberg.org/forgejo/forgejo:17.0.2-rootless@sha256:39362ab93a94c0c9b8b330d2a877ddbb3f02fa8c0cba1b8d686d437b39f36a04
+          resources:
+            requests:
+              memory: 128Mi
           args:
             - /bin/sh
             - /run/bootstrap/bootstrap.sh

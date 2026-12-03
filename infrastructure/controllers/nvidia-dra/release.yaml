@@ -20,6 +20,24 @@ spec:
         name: nvidia-dra
         namespace: flux-system
       interval: 12h
+  # Chart 0.5.1 omits resources when rendering the kubelet init container.
+  postRenderers:
+    - kustomize:
+        patches:
+          - patch: |
+              apiVersion: apps/v1
+              kind: DaemonSet
+              metadata:
+                name: dra-driver-nvidia-gpu-kubelet-plugin
+                namespace: nvidia-dra
+              spec:
+                template:
+                  spec:
+                    initContainers:
+                      - name: init-container
+                        resources:
+                          requests:
+                            memory: 32Mi
   values:
     # The companion NixOS configuration exposes an unpatched driver tree here.
     nvidiaDriverRoot: /run/nvidia/dra-driver

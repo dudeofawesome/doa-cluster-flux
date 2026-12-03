@@ -4,6 +4,9 @@ kind: Cluster
 metadata:
   name: postgres
 spec:
+  resources:
+    requests:
+      memory: 128Mi
   bootstrap:
     initdb:
       database: ntfy

@@ -25,7 +25,9 @@ spec:
             - name: http
               containerPort: 8095
               protocol: TCP
-          resources: {}
+          resources:
+            requests:
+              memory: 3584Mi
           livenessProbe:
             tcpSocket:
               port: 8095

@@ -5,11 +5,17 @@ metadata:
   name: mariadb-operator
   namespace: mariadb-operator
 spec:
+  resources:
+    requests:
+      memory: 128Mi
   image:
     repository: ghcr.io/mariadb-operator/mariadb-operator
     pullPolicy: IfNotPresent
   logLevel: INFO
   webhook:
+    resources:
+      requests:
+        memory: 48Mi
     cert:
       certManager:
         enabled: true

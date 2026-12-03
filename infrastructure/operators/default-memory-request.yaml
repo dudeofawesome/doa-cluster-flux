@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: default-memory-request
+  namespace: operators
+spec:
+  limits:
+    - type: Container
+      defaultRequest:
+        memory: 96Mi

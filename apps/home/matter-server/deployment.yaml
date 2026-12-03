@@ -29,7 +29,9 @@ spec:
             - name: websocket
               containerPort: 5580
               protocol: TCP
-          resources: {}
+          resources:
+            requests:
+              memory: 448Mi
           livenessProbe:
             tcpSocket:
               port: websocket

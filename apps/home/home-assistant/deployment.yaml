@@ -18,6 +18,9 @@ spec:
       initContainers:
         - name: initialize-config
           image: busybox:stable@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662
+          resources:
+            requests:
+              memory: 16Mi
           command:
             - sh
             - -c
@@ -29,6 +32,9 @@ spec:
         # Wait for an authenticated query, rather than just an open TCP port.
         - name: wait-for-database
           image: 'ghcr.io/home-assistant/home-assistant:2026.11.3@sha256:24e541ddae5818bf8eb27898b9ba00d0c344a655aa5097e9e9bd4b19356be847'
+          resources:
+            requests:
+              memory: 64Mi
           command:
             - python3
             - -u
@@ -109,7 +115,9 @@ spec:
             - name: http
               containerPort: 8123
               protocol: TCP
-          resources: {}
+          resources:
+            requests:
+              memory: 2560Mi
           livenessProbe:
             tcpSocket:
               port: http
