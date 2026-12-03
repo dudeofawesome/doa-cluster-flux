@@ -19,24 +19,9 @@ kind: Service
 metadata:
   name: saldivar-io
 spec:
-  # No selector: this service is backed by the manual Endpoints object below,
-  # which forwards traffic to a host outside the cluster.
+  type: ExternalName
+  externalName: minas-tirith.localdomain
   ports:
     - name: https
       port: 443
       protocol: TCP
-      targetPort: 443
----
-apiVersion: v1
-kind: Endpoints
-metadata:
-  name: saldivar-io
-# Endpoints must match the Service name/namespace so Kubernetes can use this
-# external IP as the backend for the selector-less Service above.
-subsets:
-  - addresses:
-      - ip: 10.0.1.6
-    ports:
-      - name: https
-        port: 443
-        protocol: TCP

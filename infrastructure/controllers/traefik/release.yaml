@@ -23,6 +23,7 @@ spec:
     providers:
       kubernetesCRD:
         allowCrossNamespace: true # Use Middlewares across namespaces
+        allowExternalNameServices: true
 
     ports:
       valheim-game:
