@@ -31,7 +31,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: gitea-mirror
-          image: ghcr.io/raylabshq/gitea-mirror:v3.61.3@sha256:ea6686d96bf101ee99a6e354d378e8260ec906cc7a12c19aff9759caa75f654f
+          image: ghcr.io/raylabshq/gitea-mirror:v3.68.2@sha256:2573a7832da97e694c4b1e97412aa9d86101cb72658726bcdea92c10f163bae6
           imagePullPolicy: IfNotPresent
           env:
             - name: NODE_ENV
