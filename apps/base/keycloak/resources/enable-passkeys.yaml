@@ -17,7 +17,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: enable-passkeys
-          image: 'ghcr.io/dudeofawesome/keycloak:26.8.2@sha256:ee0080b59d91945e88c784cf595aeaf68dbf2b8c560cb4ba889ec44a82d6db03'
+          image: 'ghcr.io/dudeofawesome/keycloak:26.8.2@sha256:82d5280f244bbcab8e9523511a3b780fb3759d818e91d6dcf1feba60e6fee567'
           command: ['/bin/bash', '-euc']
           args:
             - |
