@@ -29,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: avahi2dns
-          image: ghcr.io/dudeofawesome/avahi2dns:0.2.1@sha256:944404b13516c3a766a86de5e52269f7da9ce7c9604cad0f182edcb7ec411a2d
+          image: ghcr.io/dudeofawesome/avahi2dns:0.2.1@sha256:2e977702cb8f1f4e4225677da3f01b39431ccb3f6bd17c052b0abbf3852b25b6
           args:
             - --addr=0.0.0.0
             - --port=5354
