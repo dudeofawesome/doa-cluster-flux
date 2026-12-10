@@ -11,9 +11,75 @@ spec:
   config:
     configMapRef:
       name: hermes-config-source
+  # Operator 0.2.0 overlays a read-only ConfigMap on /opt/data/config.yaml.
+  # The same PVC at this path lets Hermes atomically replace its runtime config.
+  extraVolumeMounts:
+    - name: data
+      mountPath: /var/lib/hermes
+  initContainers:
+    - name: prepare-config
+      image: docker.io/nousresearch/hermes-agent@digest
+      workingDir: /opt/hermes
+      command: [/opt/hermes/.venv/bin/python, -c]
+      args:
+        - |
+          import hashlib
+          import os
+          from pathlib import Path
+          from tempfile import NamedTemporaryFile
+
+          def replace(path, content):
+              with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
+                  temp.write(content)
+              os.replace(temp.name, path)
+
+          home = Path("/var/lib/hermes")
+          config = home / "config.yaml"
+          marker = home / ".git-config.sha256"
+          source = Path("/config-source/config.yaml").read_bytes()
+          digest = hashlib.sha256(source).hexdigest().encode()
+          first_boot = not marker.exists()
+          if first_boot:
+              # Recreate the exact config visible when the old pod stopped.
+              if config.is_file() and config.stat().st_size:
+                  backup = home / "config.yaml.pre-writable-config"
+                  if not backup.exists():
+                      replace(backup, config.read_bytes())
+              replace(config, source)
+
+          # A pending publication records absolute paths under the previous
+          # HERMES_HOME. Both paths are writable PVC mounts in this init container.
+          os.environ["HERMES_HOME"] = "/opt/data" if first_boot else str(home)
+          from pm.environments import install_state_dir
+          project = Path("/opt/hermes")
+          if (install_state_dir(project) / "publication.json").exists():
+              from hermes_cli.runtime_state import recover_publication, runtime_lock
+              with runtime_lock(project, timeout=None):
+                  recover_publication(project)
+
+          # Keep migrations and runtime edits across pod restarts. Re-seed
+          # only when Git changes the source config or the runtime file is gone.
+          if first_boot or marker.read_bytes() != digest or not config.is_file():
+              replace(config, source)
+              replace(marker, digest)
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      volumeMounts:
+        - name: data
+          mountPath: /opt/data
+        - name: data
+          mountPath: /var/lib/hermes
+        - name: config
+          mountPath: /config-source
+          readOnly: true
   env:
+    - name: HERMES_HOME
+      value: /var/lib/hermes
+    - name: HERMES_WRITE_SAFE_ROOT
+      value: /var/lib/hermes
     # Kustomize rewrites this to the generated name, including its content hash.
-    # Changing config then changes the pod template and refreshes the subPath mount.
+    # Changing config then rolls the pod and re-runs prepare-config.
     - name: HERMES_CONFIG_SOURCE
       value: hermes-config-source
     - name: TZ

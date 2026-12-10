@@ -10,6 +10,22 @@ configMapGenerator:
 configurations:
   - kustomize-config.yaml
 
+# Run recovery with the same Hermes code as the agent, including after Renovate updates.
+replacements:
+  - source:
+      kind: HermesInstance
+      name: hermes
+      fieldPath: spec.image.digest
+    targets:
+      - select:
+          kind: HermesInstance
+          name: hermes
+        fieldPaths:
+          - spec.initContainers.[name=prepare-config].image
+        options:
+          delimiter: '@'
+          index: 1
+
 resources:
   - namespace.yaml
   - instance.yaml
