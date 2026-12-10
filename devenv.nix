@@ -1,4 +1,7 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
+let
+  kubeContextOverlay = "${config.devenv.state}/kubeconfig-overlay";
+in
 {
   name = "doa-cluster-flux";
 
@@ -25,13 +28,13 @@
     };
   };
 
-  env.KUBECONFIG =
-    let
-      kubeContextOverlay = pkgs.writeText "doa-cluster-flux-kubeconfig-overlay" ''
-        apiVersion: v1
-        kind: Config
-        current-context: doa
-      '';
-    in
-    "${kubeContextOverlay}:${builtins.getEnv "HOME"}/.kube/config";
+  # ensure doa-cluster is selected
+  env.KUBECONFIG = "${kubeContextOverlay}:${builtins.getEnv "HOME"}/.kube/config";
+  enterShell = ''
+    cat > "${kubeContextOverlay}" <<'EOF'
+    apiVersion: v1
+    kind: Config
+    current-context: doa
+    EOF
+  '';
 }
