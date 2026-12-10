@@ -6,8 +6,8 @@ metadata:
 spec:
   image:
     repository: docker.io/nousresearch/hermes-agent
-    tag: v2026.9.24
-    digest: sha256:fca358f12efd65bfaaca05884166f15c0e2788375ca30d77061ac1ebc96452b7
+    tag: v1.0.0
+    digest: sha256:0e964bd756f03328d591d12e5457259fdc494f014defc800dfe36798f9d392a8
   config:
     configMapRef:
       name: hermes-config-source

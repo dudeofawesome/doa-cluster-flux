@@ -3,6 +3,12 @@
 
   packageRules: [
     {
+      description: 'Exclude legacy date-based Hermes Agent tags after the switch to SemVer',
+      matchDatasources: ['docker'],
+      matchPackageNames: ['docker.io/nousresearch/hermes-agent'],
+      allowedVersions: '!/^v2026\\./',
+    },
+    {
       description: 'Order ShareTab image releases by workflow build number',
       matchDatasources: ['docker'],
       matchPackageNames: ['ghcr.io/dudeofawesome/sharetab'],
