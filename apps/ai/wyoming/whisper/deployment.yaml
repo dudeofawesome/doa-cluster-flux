@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: whisper
-          image: docker.io/rhasspy/wyoming-whisper:3.11.1@sha256:c47201a3780a7561284006f2380340ece0f9386cfd88f6d758f2018ed24fdd6d
+          image: docker.io/rhasspy/wyoming-whisper:3.12.0@sha256:02221f39679d361139c410a092641e0eade7e1f8692925825ffda2053b5453f3
           args:
             - --stt-library
             - faster-whisper
