@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: 'keycloak'
-          image: 'ghcr.io/dudeofawesome/keycloak:26.8.2@sha256:017057dc26fbebb08a950e2b5d3bab26c4d289a8775372bc5bf2daff3bd1ca37'
+          image: 'ghcr.io/dudeofawesome/keycloak:26.8.3@sha256:8855b115d8eeaa5da3bffd6b2bac41daa10e3b2e9c6976ea1386ddada3755203'
           args: ['start', '--optimized']
           env:
             - name: KEYCLOAK_ADMIN
