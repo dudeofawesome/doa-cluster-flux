@@ -1,5 +1,5 @@
 # renovate: datasource=docker depName=docker.io/aguslr/cups
-ARG CUPS_VERSION=20261106@sha256:ba3558290389f43bd15ce49293c568471b39c3bb15b34c3e07287b2347946492
+ARG CUPS_VERSION=20261203@sha256:dfcced8ac9e39b450870761fe1778698b0b6216e6776532eb26ddb21a2cb73a2
 FROM docker.io/aguslr/cups:${CUPS_VERSION}
 
 RUN apt-get update \
