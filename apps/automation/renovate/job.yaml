@@ -7,7 +7,7 @@ spec:
   provider:
     name: github
   # No discovery filters: the GitHub App installation controls repository scope.
-  image: ghcr.io/renovatebot/renovate:45.47.1@sha256:fa31fbeacf826308933f68530dbac64c0a5a794be7a749e5d7e0a827bbe05249
+  image: ghcr.io/renovatebot/renovate:45.47.2@sha256:dfb4309decc7ac24305692e50b000c2097ef5e1a697587c77296465813f606f0
   parallelism: 2
   extraEnv:
     # Include tool installation output when artifact generation fails.
