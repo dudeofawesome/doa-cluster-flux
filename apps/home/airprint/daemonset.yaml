@@ -27,7 +27,7 @@ spec:
         feature.node.kubernetes.io/usb-ff_04e8_3434.present: 'true'
       initContainers:
         - name: seed-cups-state
-          image: ghcr.io/dudeofawesome/cups:20261106@sha256:757d98e7086419b01fc44ad6deb441bc167825dec184e2f93e9777bb3e6c315c
+          image: ghcr.io/dudeofawesome/cups:20261106@sha256:65b04775c51238fc16f65896346018444b1d6caf3965ed30376ff1c31865e5f7
           command:
             - /bin/sh
             - -ec
@@ -66,7 +66,7 @@ spec:
               readOnly: true
       containers:
         - name: cups
-          image: ghcr.io/dudeofawesome/cups:20261106@sha256:757d98e7086419b01fc44ad6deb441bc167825dec184e2f93e9777bb3e6c315c
+          image: ghcr.io/dudeofawesome/cups:20261106@sha256:65b04775c51238fc16f65896346018444b1d6caf3965ed30376ff1c31865e5f7
           command:
             - /bin/sh
             - -ec
