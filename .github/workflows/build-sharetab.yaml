@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
 
 env:
-  SHARETAB_COMMIT: b802d7150c8fe204f54f4dc9776bfae1a76f98d5
+  SHARETAB_COMMIT: 5512771a76653dd6f7da056734417987d7678c7f
   IMAGE_REVISION: app1
 
 jobs:
