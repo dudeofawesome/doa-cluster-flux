@@ -147,7 +147,7 @@ spec:
               mountPath: /config
               readOnly: true
         - name: airsane
-          image: docker.io/aguslr/airsane:20261106@sha256:40d9b4c2674421a0d976cfcfa5ba78cf18f141d8c7a6f784c96d62ca40d9e1f5
+          image: docker.io/aguslr/airsane:20261219@sha256:2693322f51d1ec6149aefb93dd9adb26bac798e2c8144cc4b39f9f1d8a02c953
           securityContext:
             privileged: true
           args:
