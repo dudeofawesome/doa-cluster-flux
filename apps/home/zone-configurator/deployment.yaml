@@ -17,7 +17,7 @@ spec:
     spec:
       containers:
         - name: zone-configurator
-          image: docker.io/everythingsmarthome/everything-presence-mmwave-configurator:2.2.10@sha256:62cad32c09ac2cd5ecbf701ec360a0f6de7470735c72b14963bc41122b6a2262
+          image: docker.io/everythingsmarthome/everything-presence-mmwave-configurator:2.2.11@sha256:a83fa095687587690be1125d130d7cb3d46c4ac6345b42e5e5e5a87e5fcc365e
           imagePullPolicy: IfNotPresent
           env:
             - name: HA_BASE_URL
